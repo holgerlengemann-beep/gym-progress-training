@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+
+<html lang="de"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/><meta content="#111827" name="theme-color"/><meta content="yes" name="apple-mobile-web-app-capable"/><meta content="GYM-Progress Training" name="apple-mobile-web-app-title"/><link href="manifest.webmanifest" rel="manifest"/><link rel="apple-touch-icon" href="icon-192.png"/><title>GYM-Progress Training</title>
+<style>
+:root{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;color:#eff6ff;background:#0b1120;font-size:16px}*{box-sizing:border-box}body{margin:0;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}main{max-width:720px;margin:auto;padding:16px}h1{font-size:26px;margin:5px 0}h2{font-size:18px;margin:0 0 12px}p{line-height:1.45;color:#bac8d8}header{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:20px}.small{font-size:12px;color:#92a4ba}.panel{border:1px solid #28364c;background:#151e30;border-radius:18px;padding:16px;margin:14px 0}label{display:block;font-weight:600;font-size:13px;color:#c8d6e6;margin-bottom:5px}input,select{width:100%;height:44px;border-radius:10px;border:1px solid #3b4a60;background:#0d1626;color:#fff;padding:0 9px;font-size:16px}input:focus,select:focus{outline:2px solid #c4b5fd}.cols{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{margin:12px 0}.button{border:0;border-radius:11px;padding:12px 15px;min-height:44px;background:#c4b5fd;color:#07111d;font-weight:750;font-size:15px;cursor:pointer}.button.alt{background:#29394f;color:#e0eaf5}.button:disabled{opacity:.5}.toolbar{display:flex;gap:8px;flex-wrap:wrap}.pill{display:inline-block;font-size:12px;border-radius:40px;padding:5px 9px;background:#273d51;color:#add6ff}.ok{background:#173d31;color:#7de4ae}.setrow,.setheader{display:grid;grid-template-columns:30px minmax(0,1fr) minmax(0,1fr) 38px;align-items:end;gap:8px;margin:9px 0}.setheader{font-size:12px;color:#a5b7cd;text-align:center}.setrow b{text-align:center;margin-bottom:14px}.setrow input{padding:5px;text-align:center;min-width:0}.setrow button{height:44px;padding:0;border:0;border-radius:9px;background:#39485e;color:white;font-size:22px}.result{border-left:4px solid #c4b5fd;background:#0e2237;border-radius:10px;padding:15px;margin-top:15px}.result strong{font-size:22px;display:block;margin:6px 0}.history{padding:10px 0;border-bottom:1px solid #334258}.history:last-child{border:0}.bar{background:#2c3b51;height:8px;border-radius:12px;overflow:hidden;margin-top:7px}.fill{height:100%;background:#c4b5fd}.visuallyhidden{position:absolute;clip:rect(0,0,0,0);width:1px;height:1px;overflow:hidden}footer{text-align:center;color:#8191a7;font-size:12px;padding:20px}#message{position:fixed;bottom:15px;left:20px;right:20px;max-width:680px;margin:auto;background:#d9eeff;color:#071323;border-radius:12px;padding:12px;display:none;z-index:10}.timer-display{font-size:44px;font-variant-numeric:tabular-nums;font-weight:800;text-align:center;margin:12px}.section-note{font-size:12px;margin:4px 0 12px}.warm{border-top:1px solid #344358;padding-top:15px;margin-top:16px}@media(max-width:420px){main{padding:12px}.panel{padding:13px}.setrow,.setheader{grid-template-columns:22px minmax(0,1fr) minmax(0,1fr) 34px;gap:5px}.setrow button{width:34px}h1{font-size:23px}}
+ .day-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.day-btn{background:#22344b;color:#eef5ff;border:1px solid #40516a;border-radius:11px;padding:12px 9px;text-align:left;font-weight:650;cursor:pointer}.day-btn.active{outline:2px solid #c4b5fd;background:#392a59}.day-btn small{display:block;font-weight:400;margin-top:5px;color:#b4c8da}.planrow{display:flex;align-items:center;gap:7px;padding:9px 0;border-bottom:1px solid #334258}.planrow:last-child{border:0}.planrow .exercise-pick{flex:1;min-width:0;background:#263c57;color:#f1f7ff;border:0;text-align:left;border-radius:10px;padding:10px;min-height:46px;cursor:pointer}.planrow .exercise-pick.selected{outline:2px solid #c4b5fd}.planrow .exercise-pick small{display:block;color:#afc4d8;margin-top:3px}.planrow .mini{background:#33465c;color:#fff;border:0;border-radius:8px;min-width:34px;min-height:39px;cursor:pointer}.day-note{margin:8px 0 15px}.training-status{color:#93e7bc;font-size:12px}.planrow .mini:disabled{opacity:.3}@media(max-width:420px){.day-grid{grid-template-columns:1fr 1fr}.day-btn{font-size:13px;padding:10px 7px}.planrow .mini{min-width:30px}} .setrow.work-row,.setrow.warm-row{grid-template-columns:27px minmax(0,1fr) minmax(0,1fr) 42px 34px}.setrow.work-row .set-done,.setrow.warm-row .set-done{font-size:19px;border:1px solid #52708f;background:#20354c;color:#e9f4ff}.setrow.work-row.is-done .set-done,.setrow.warm-row.is-done .set-done{background:#176c4b;color:white;border-color:#36b47b}.setrow.work-row.is-done input,.setrow.warm-row.is-done input{border-color:#36b47b}.planrow .exercise-pick.done{background:#173d31;border:1px solid #38a779}.progress-track{height:9px;background:#344358;border-radius:9px;overflow:hidden;margin:9px 0}.progress-fill{height:100%;background:#38b983;transition:width .2s}.end-summary{margin-top:14px;padding:15px;border:1px solid #38a779;border-radius:12px;background:#15352c}.work-hint{font-size:12px;color:#b8d4e5;margin:9px 0}.work-row .set-done:focus-visible{outline:3px solid #93c5fd}@media(max-width:420px){.setrow.work-row,.setrow.warm-row{grid-template-columns:20px minmax(0,1fr) minmax(0,1fr) 38px 30px;gap:5px}.setrow.work-row .set-done,.setrow.warm-row .set-done{width:38px}}
+ .inline-timer{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;margin:10px 0 14px;padding:10px;background:#112b42;border:1px solid #3e7193;border-radius:13px;box-shadow:0 6px 18px #0005}.inline-timer-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}.inline-timer .timer-display{font-size:32px;margin:0}.inline-timer .field{margin:5px 0}.inline-timer .field label{font-size:11px;margin:0 0 3px}.inline-timer select{height:35px;font-size:14px}.inline-timer .toolbar{gap:6px;margin-top:7px}.inline-timer .button{min-height:36px;padding:6px 10px;font-size:13px}@media(max-width:420px){.inline-timer{padding:8px;margin:8px 0 12px}.inline-timer .timer-display{font-size:29px}.inline-timer .toolbar{flex-wrap:nowrap}.inline-timer .button{font-size:12px;padding:5px 7px;flex:1}}.today-notice{background:#0e2b39;border:1px solid #32708a;border-radius:11px;padding:10px 12px;margin:10px 0 14px;color:#d9f2ff;font-size:14px}.today-notice.rest{background:#253243;border-color:#536174}.settings-content{padding-top:14px}#trainingSettings summary{cursor:pointer;font-weight:700;font-size:16px;min-height:42px;display:flex;align-items:center}#trainingSettings details[open] summary{border-bottom:1px solid #35445b;padding-bottom:8px} 
+.selected-exercise-title{font-weight:800;font-size:21px;color:#bfdbfe;margin:4px 0 12px}#setEntry{scroll-margin-top:12px}#activeExercise summary,#planManagement summary{cursor:pointer;font-weight:700;min-height:42px;display:flex;align-items:center}#activeExercise details[open] summary,#planManagement details[open] summary{border-bottom:1px solid #35445b;padding-bottom:8px}
+
+/* Version 2.3: Trainingszeit, Aufwärmsatz-Abschluss, Abschlussansicht */
+.warm-header{grid-template-columns:27px minmax(0,1fr) minmax(0,1fr) 42px 34px}
+@media(max-width:420px){.warm-header{grid-template-columns:20px minmax(0,1fr) minmax(0,1fr) 38px 30px;gap:5px}}
+.week-preview{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:11px 0 15px}
+.week-day{display:flex;flex-direction:column;gap:4px;background:#0f263a;border:1px solid #35526b;border-radius:10px;padding:9px;font-size:12px;color:#d9eafa}
+.week-day strong{font-size:12px}.week-day.rest{background:#2d3545;border-color:#64748b}.week-day.past{opacity:.55}.week-day.today{outline:2px solid #c4b5fd}.week-day[role="button"]{cursor:pointer;min-height:64px;text-align:left}.week-day[role="button"]:focus-visible{outline:3px solid #93c5fd}.week-heading{grid-column:1/-1;font-size:14px;margin:7px 0 0;color:#dbeafe}
+@media(min-width:650px){.week-preview{grid-template-columns:repeat(4,minmax(0,1fr))}}
+/* Version 2.5: Verlauf standardmäßig geschlossen, per Tippen aufklappbar */
+#dayHistoryPanel summary{cursor:pointer;font-weight:700;font-size:18px;min-height:42px;display:flex;align-items:center}
+#dayHistoryPanel details[open] summary{border-bottom:1px solid #35445b;padding-bottom:8px}
+.day-history-content{padding-top:12px}
+/* Version 2.5: Trainingsbereich-Übersicht */
+.day-history-control{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.day-history-control label{margin-bottom:5px}
+.day-history-comparison{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:12px 0}
+.day-history-card{background:#102337;border:1px solid #354c60;border-radius:11px;padding:12px;min-width:0}
+.day-history-card small{display:block;font-size:12px;color:#a9c1d4;margin-bottom:5px}
+.day-history-card strong{font-size:21px;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.day-history-exercise{border-top:1px solid #344358;padding:12px 0}
+.day-history-exercise:first-child{border-top:0}
+.day-history-exercise-head{display:flex;justify-content:space-between;gap:8px;align-items:baseline;margin-bottom:6px}
+.day-history-exercise-head strong{font-size:14px}.day-history-exercise-head span{font-size:12px;color:#bfd2e3;text-align:right}
+.day-history-track{height:12px;border-radius:5px;background:#293c51;overflow:hidden;margin:4px 0}
+.day-history-track span{display:block;height:100%;border-radius:5px}
+.day-history-track.previous span{background:#94a3b8}.day-history-track.latest span{background:#34d399}
+.day-history-legend{display:flex;gap:15px;font-size:12px;color:#c1d3e5;margin:10px 0}
+.day-history-legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:middle}
+@media(max-width:420px){.day-history-control{grid-template-columns:1fr}.day-history-card strong{font-size:18px}}
+.analysis-caption{font-size:12px;color:#b0c3d6;margin:8px 0}
+.analysis-scroll{overflow-x:auto;padding-bottom:6px;-webkit-overflow-scrolling:touch}
+.analysis-chart{display:flex;align-items:stretch;gap:9px;min-height:215px;padding:8px 4px 0;border-bottom:1px solid #496078}
+.analysis-column{flex:1 0 42px;min-width:42px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:5px}
+.analysis-value{font-size:11px;color:#dbeafe;font-variant-numeric:tabular-nums}
+.analysis-bar-area{height:155px;width:100%;display:flex;align-items:flex-end;justify-content:center}
+.analysis-bar{width:min(34px,85%);min-height:2px;background:#c4b5fd;border-radius:6px 6px 0 0}
+.analysis-date{font-size:10px;color:#b7ccdf;white-space:nowrap}
+.rest-controls{margin:8px 0 16px}.rest-controls .button{font-size:13px;flex:1}.today-notice.rest{border-color:#a5b4c7}@media(max-width:420px){.rest-controls{flex-direction:column}.rest-controls .button{width:100%}}
+/* Version 3.0.1: abgeschlossene Einheiten nicht mehr zur Satzbearbeitung öffnen */
+/* Version 2.6: Trainingsplan standardmäßig eingeklappt */
+#trainingPlan summary{cursor:pointer;font-weight:700;font-size:18px;min-height:42px;display:flex;align-items:center}
+#trainingPlan details[open] summary{border-bottom:1px solid #35445b;padding-bottom:8px}
+.training-plan-content{padding-top:12px}
+
+.gift-dialog{box-sizing:border-box;width:min(92vw,460px);max-height:88dvh;overflow:auto;border:1px solid #8271ae;border-radius:20px;padding:24px;color:#f5f0ff;background:#241b35}
+.gift-dialog::backdrop{background:#0b0813df}
+.gift-dialog h2{margin:0 0 12px;font-size:1.55rem}
+.gift-dialog input,.gift-dialog textarea{display:block;width:100%;margin:5px 0 14px;padding:10px;font:inherit;color:#fff;background:#302542;border:1px solid #a798c2;border-radius:8px;box-sizing:border-box}
+.gift-dialog textarea{min-height:110px;resize:vertical}
+#giftGreeting{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.55}
+</style></head><body><main>
+<header><div><div class="small">DEIN TRAINING. DEINE PROGRESSION.</div><h1>GYM-Progress Training <span style="color:#c4b5fd">●</span></h1></div><span class="pill">Version 1.0.0</span></header>
+<section class="panel" id="trainingPlan"><details><summary>1 · Dein Ganzkörperplan A/B/C</summary><div class="training-plan-content"><p class="small">Drei Einheiten pro Woche mit einem Ruhetag dazwischen, zum Beispiel Montag, Mittwoch und Freitag. Starte mit zwei Arbeitssätzen je Übung. Wähle eine Last, bei der du noch etwa zwei saubere Wiederholungen schaffen könntest. Bei Kurzhanteln das Gewicht pro Hantel, bei Übungen je Seite die Wiederholungen einer Seite eintragen.</p><div aria-live="polite" class="today-notice" id="todayNotice"></div><div class="toolbar rest-controls"><button type="button" class="button alt" id="toggleRest">Heute als Ruhetag markieren</button><button type="button" class="button alt" id="useSelectedNext">Ausgewählten Tag als nächste Einheit festlegen</button></div><p class="small">Kalender: aktuelle Woche (Montag bis Sonntag). Tippe auf einen heutigen oder zukünftigen Kalendertag, um ihn als Ruhetag zu markieren bzw. wieder freizugeben. Künftige Trainingseinheiten werden nicht auf feste Tage gelegt; die Reihenfolge bleibt erhalten.</p><div class="week-preview" id="weekPreview" aria-live="polite"></div><p class="small">Deine drei Ganzkörpereinheiten laufen der Reihe nach weiter – unabhängig vom Wochentag. Wähle eine Einheit und lege sie bei Bedarf als nächste fest.</p><div class="day-grid" id="days"></div><h2 id="dayHeading" style="margin-top:18px">Training auswählen</h2><p class="small day-note">Tippe auf eine Übung, um ihre Sätze zu erfassen. Die Reihenfolge und Übungsauswahl lassen sich ändern.</p><div aria-live="polite" id="dayProgress"></div><div id="dayExercises"></div><div aria-live="polite" class="end-summary" hidden="" id="endSummary"></div></div></details></section><section class="panel" id="setEntry"><h2>2 · Sätze erfassen</h2><div class="today-notice" id="trainingClock" role="timer">Trainingszeit: 00:00:00 · Startet mit dem ersten Satz</div><div aria-live="polite" class="selected-exercise-title" id="selectedExerciseTitle">Übung auswählen</div><div class="warm"><h2>Aufwärmsätze</h2><p class="section-note">Optional. Diese Sätze zählen nicht zur Gewichtsempfehlung.</p><div class="field"><label for="warmupRestSeconds">Pause nach Aufwärmsatz</label><select id="warmupRestSeconds"><option value="30">30 Sekunden</option><option selected value="60">1 Minute</option><option value="90">1:30 Minuten</option><option value="120">2 Minuten</option></select></div><div class="setheader warm-header"><span>Satz</span><span>kg</span><span>Wdh.</span><span>✓</span><span></span></div><div id="warmups"></div><div class="toolbar"><button class="button alt" id="addWarmup">+ Aufwärmsatz</button></div></div><div class="warm"><h2>Arbeitssätze</h2><div class="inline-timer" id="inlineTimer"><div class="inline-timer-heading"><strong><span aria-hidden="true">⏱</span> Satzpause</strong><div aria-live="off" class="timer-display" id="timerDisplay" role="timer">02:00</div></div><div class="field"><label for="restSeconds">Dauer</label><select id="restSeconds"><option value="60">1 Minute</option><option value="75">1:15 Minuten</option><option value="90">1:30 Minuten</option><option selected="" value="120">2 Minuten</option><option value="150">2:30 Minuten</option><option value="180">3 Minuten</option><option value="240">4 Minuten</option><option value="300">5 Minuten</option></select></div><div class="toolbar"><button class="button" id="timerStart">Start / Weiter</button><button class="button alt" id="timerPause">Pause</button><button class="button alt" id="timerReset">Zurücksetzen</button></div></div><p class="section-note">Gewicht und tatsächlich geschaffte Wiederholungen eintragen. Bei Übungen mit Körpergewicht 0 kg eingeben.</p><div class="setheader"><span>Satz</span><span>kg</span><span>Wdh.</span><span></span></div><div id="sets"></div><p class="work-hint">Nach jedem Arbeitssatz auf ✓ tippen. Die Pause startet automatisch. Nach dem letzten Satz „Übung abschließen“ wählen.</p><div class="toolbar"><button class="button alt" id="addSet">+ Arbeitssatz</button><button class="button" id="save">Übung abschließen &amp; weiter</button></div><div aria-live="polite" class="result" id="recommendation"></div></div></section><section class="panel" id="dayHistoryPanel"><details><summary>3 · Dein Verlauf</summary><div class="day-history-content"><p class="small">Gesamter Trainingstag: Trainingsvolumen aller Arbeitssätze und Fortschritt jeder Übung. Aufwärmsätze zählen nicht.</p><div class="day-history-control"><div><label for="historyArea">Trainingsbereich</label><select id="historyArea"><option value="ganz">Ganzkörper</option></select></div><div><label for="historyVariant">Trainingseinheit</label><select id="historyVariant"></select></div></div><div id="history" aria-live="polite"></div></div></details></section><section class="panel" id="trainingSettings"><details><summary>4 · Training einstellen · nur bei Bedarf öffnen</summary><div class="settings-content"><div class="toolbar"><input id="newExercise" maxlength="55" placeholder="Neue Übung" style="flex:1;min-width:150px"/><button class="button alt" id="addExercise">Hinzufügen</button></div><div class="cols"><div class="field"><label for="minReps">Wdh. von</label><input id="minReps" max="50" min="1" step="1" type="number" value="8"/></div><div class="field"><label for="maxReps">Wdh. bis</label><input id="maxReps" max="50" min="1" step="1" type="number" value="12"/></div></div><div class="field"><label for="increment">Gewichtssteigerung (kg)</label><input id="increment" max="25" min="0.25" step="0.25" type="number" value="2.5"/><small class="small">Wähle die kleinste verfügbare Gewichtsstufe für diese Übung.</small></div></div></details></section><section class="panel" id="activeExercise"><details><summary>5 · Aktuelle Übung auswählen · nur bei Bedarf öffnen</summary><div class="settings-content"><div class="field"><label for="exercise">Übung auswählen</label><select id="exercise"></select></div><p class="small">Tippe im Trainingsplan auf eine Übung oder wähle sie hier aus. Nach dem Abschluss öffnet sich die nächste Übung. Die Auswahl hier ändert den Trainingsplan nicht. Abgeschlossene Trainingstage sind für neue Satzeingaben gesperrt. Für künftige Planänderungen nutze Bereich 6.</p></div></details></section><section class="panel" id="planManagement"><details><summary>6 · Übungen hinzufügen oder ersetzen</summary><div class="settings-content"><p class="small" id="planManageDay"></p><div class="field"><label for="planReplaceOld">Vorhandene Übung ersetzen</label><select id="planReplaceOld"></select></div><div class="field"><label for="planReplaceNew">Ersetzen durch</label><select id="planReplaceNew"></select></div><button type="button" class="button alt" id="planReplace">Übung dauerhaft ersetzen</button><p class="small">Hier änderst du nur die Übungsliste für den nächsten Durchlauf. Ein abgeschlossenes Training ist gesperrt und bleibt mit seinen tatsächlich ausgeführten Übungen, Gewichten und Wiederholungen in der Historie erhalten.</p><p class="small" id="planEditNotice" aria-live="polite"></p><div class="field"><label for="planAddExercise">Weitere Übung zu diesem Trainingstag hinzufügen</label><div class="toolbar" style="flex-wrap:nowrap"><select id="planAddExercise" style="min-width:0;flex:1"></select><button class="button alt" id="planAdd">+</button></div></div><p class="small">Änderungen am Plan werden nur auf diesem Gerät gespeichert. Das Training speicherst du jeweils unter „Arbeitssätze“.</p></div></details></section><section class="panel"><h2>7 · Trainingsprofil</h2><div class="cols"><div><label for="profile">Profil auswählen</label><select id="profile"></select></div><div><label for="newProfile">Neues Profil</label><div class="toolbar" style="flex-wrap:nowrap"><input id="newProfile" maxlength="40" placeholder="Name"/><button aria-label="Profil hinzufügen" class="button" id="addProfile">+</button></div></div></div><p class="small">Die Daten liegen nur auf diesem Gerät und werden nicht zwischen iPhone, iPad und iMac synchronisiert.</p></section><section class="panel"><h2>8 · Datensicherung</h2><p class="small">Trainingsdaten liegen lokal im Browser. Vor Updates und regelmäßig eine Sicherung exportieren.</p><div class="toolbar"><button class="button alt" id="export">Daten exportieren</button><button class="button alt" id="giftSetup" type="button">Persönlichen Gruß einrichten</button><label class="button alt" for="import" style="display:inline-flex;align-items:center;margin:0;cursor:pointer">Daten importieren</label><input accept="application/json,.json" class="visuallyhidden" id="import" type="file"/></div></section>
+
+
+
+
+
+
+<footer>Empfehlungen sind Orientierungshilfen. Saubere Technik und sichere Belastung haben Vorrang.</footer></main><div id="message" role="status"></div>
+<dialog class="gift-dialog" id="giftDialog" aria-labelledby="giftHeading">
+  <form id="giftForm">
+    <h2 id="giftHeading">Dein Trainingsstart</h2>
+    <p class="small">Richte einen persönlichen Gruß auf diesem Gerät ein.</p>
+    <label for="giftName">Vorname</label>
+    <input id="giftName" maxlength="40" autocomplete="off" required>
+    <label for="giftNote">Persönlicher Gruß</label>
+    <textarea id="giftNote" maxlength="500" required></textarea>
+    <div class="toolbar">
+      <button class="button" type="submit">Gruß vorbereiten</button>
+      <button class="button alt" type="button" id="giftSkip">Direkt zum Training</button>
+    </div>
+    <p class="small" id="giftError" role="status"></p>
+  </form>
+  <div id="giftWelcome" hidden>
+    <h2 id="giftWelcomeHeading"></h2>
+    <p id="giftGreeting"></p>
+    <button class="button" id="giftStart" type="button">Mit Training A starten</button>
+  </div>
+</dialog>
+<script>
+'use strict';
+// Der ursprüngliche Schlüssel bleibt bestehen: vorhandene v1-Daten werden weiter gelesen.
+const KEY='gym-progress-training-v1',qs=s=>document.querySelector(s),DEFAULT=['Beinpresse'];
+// Vorgeschlagene Übungsfolgen; 2 Arbeitssätze zu Beginn, später individuell erhöhen.
+const PLAN=[
+  {id:'ganz-a',title:'Ganzkörper A',items:[
+    ['Beinpresse',8,12,120,5],['Brustpresse flach',8,12,120,2.5],
+    ['Latzug zur Brust',8,12,120,2.5],['Beinbeuger sitzend',10,15,90,2.5],
+    ['Dead Bug (je Seite)',6,10,60,1]]},
+  {id:'ganz-b',title:'Ganzkörper B',items:[
+    ['Goblet Squat',8,12,120,2],['Rudern Maschine',8,12,120,2.5],
+    ['Schrägbank-Brustpresse',8,12,120,2.5],['Hip Thrust Maschine',10,12,120,5],
+    ['Pallof Press (je Seite)',8,12,60,1.25]]},
+  {id:'ganz-c',title:'Ganzkörper C',items:[
+    ['Hackenschmidt-Kniebeuge',8,12,120,5],['Rumänisches Kreuzheben Kurzhanteln',8,12,120,2],
+    ['Schulterdrücken Maschine',8,12,120,2.5],['Latzug neutral',8,12,120,2.5],
+    ['Kabel-Flys',10,15,90,1.25],['Bird Dog (je Seite)',6,10,60,1]]}
+];
+const META=new Map(PLAN.flatMap(d=>d.items.map(([name,min,max,rest,increment])=>[d.id+'::'+name,{min,max,rest,increment}])));
+
+const clean=()=>({profiles:[{id:'p1',name:'Mein Profil'}],active:'p1',exercises:[...DEFAULT],sessions:[],settings:{}});
+let db;try{let saved=JSON.parse(localStorage.getItem(KEY));db=saved&&Array.isArray(saved.profiles)&&Array.isArray(saved.exercises)&&Array.isArray(saved.sessions)?saved:clean()}catch(e){db=clean()}if(!db.settings||typeof db.settings!=='object')db.settings={};if(!db.planOverrides||typeof db.planOverrides!=='object')db.planOverrides={};if(!db.drafts||typeof db.drafts!=='object')db.drafts={};if(!PLAN.some(x=>x.id===db.planSelected))db.planSelected=PLAN[0].id;if(!db.flexSchedule||typeof db.flexSchedule!=='object')db.flexSchedule={};if(!db.trainingClocks||typeof db.trainingClocks!=='object')db.trainingClocks={};
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(db));return true}catch(e){notify('Speichern fehlgeschlagen: Browserspeicher nicht verfügbar.');return false}}
+function notify(message){const n=qs('#message');n.textContent=message;n.style.display='block';clearTimeout(notify.timeout);notify.timeout=setTimeout(()=>n.style.display='none',3200)}
+function el(tag,txt,cls){const x=document.createElement(tag);if(txt!==undefined)x.textContent=txt;if(cls)x.className=cls;return x}
+function id(){return typeof crypto!=='undefined'&&crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2)}
+function renderProfiles(){const p=qs('#profile');p.replaceChildren();for(const prof of db.profiles)p.add(new Option(prof.name,prof.id));if(!db.profiles.some(x=>x.id===db.active))db.active=db.profiles[0].id;p.value=db.active}
+function currentExercise(){return qs('#exercise').value}
+function settingsKey(){return db.active+'::'+currentExercise()}
+function saveSettings(){if(!currentExercise())return;db.settings[settingsKey()]={...db.settings[settingsKey()],min:Number(qs('#minReps').value),max:Number(qs('#maxReps').value),increment:Number(qs('#increment').value),workSets:Math.min(8,readRows('sets').length)};persist()}
+function todayKey(){return new Date().toLocaleDateString('sv-SE')}
+function schedule(){
+  if(!db.flexSchedule[db.active]||typeof db.flexSchedule[db.active]!=='object'){
+    // Bei Bestandsnutzern die bisher ausgewählte Einheit übernehmen; keine historischen Daten ändern.
+    db.flexSchedule[db.active]={nextDayId:PLAN.some(d=>d.id===db.planSelected)?db.planSelected:PLAN[0].id,restDates:[],lastCompletedDate:null,lastCompletedDayId:null};
+  }
+  const st=db.flexSchedule[db.active];
+  if(!PLAN.some(d=>d.id===st.nextDayId))st.nextDayId=PLAN[0].id;
+  if(!Array.isArray(st.restDates))st.restDates=[];
+  return st;
+}
+function isRestToday(){return schedule().restDates.includes(todayKey())}
+function calendarDate(offset){const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()+offset);return d}
+function dateKey(d){const y=d.getFullYear(),m=String(d.getMonth()+1).padStart(2,'0'),day=String(d.getDate()).padStart(2,'0');return y+'-'+m+'-'+day}
+// Fertige Einheiten werden aus den tatsächlich gespeicherten Übungen ermittelt.
+// Damit kann eine ältere, falsch vorgemerkte Einheit den Abschluss nicht blockieren.
+function completedTrainingToday(){
+   const date=todayKey();let last=null;
+   // Version 3.0: Ein bereits gespeicherter Abschluss bleibt bestehen, auch wenn
+   // die Übungsliste am selben Tag für das nächste Training angepasst wird.
+   const st=schedule();
+   if(st.lastCompletedDate===date&&PLAN.some(d=>d.id===st.lastCompletedDayId)){
+     const matching=db.sessions.some(s=>s.profile===db.active&&s.dayId===st.lastCompletedDayId&&new Date(s.time).toLocaleDateString('sv-SE')===date);
+     if(matching)return PLAN.find(d=>d.id===st.lastCompletedDayId);
+   }
+  for(const day of PLAN){
+    const names=dayNames(day);if(!names.length)continue;
+    const entries=db.sessions.filter(s=>s.profile===db.active&&s.dayId===day.id&&new Date(s.time).toLocaleDateString('sv-SE')===date);
+    if(!names.every(name=>entries.some(s=>s.exercise===name)))continue;
+    const time=Math.max(...entries.map(s=>Number(s.time)||0));
+    if(!last||time>last.time)last={day,time};
+  }
+  return last?.day||null;
+}
+function reconcileTodayCompletion(){
+  const day=completedTrainingToday();if(!day)return;
+  const st=schedule();
+  // Nur bestehende abgeschlossene Trainingstage nachziehen; manuelle spätere
+  // Änderungen an einer bereits korrekt abgeschlossenen Einheit respektieren.
+  if(st.lastCompletedDate===todayKey()&&st.lastCompletedDayId===day.id)return;
+  const index=PLAN.findIndex(d=>d.id===day.id);
+  st.nextDayId=PLAN[(index+1)%PLAN.length].id;
+  st.lastCompletedDate=todayKey();st.lastCompletedDayId=day.id;
+  persist();
+}
+function renderWeekPreview(){
+  const holder=qs('#weekPreview');holder.replaceChildren();
+  const st=schedule(),days=['So','Mo','Di','Mi','Do','Fr','Sa'];
+  const today=calendarDate(0),currentKey=dateKey(today),monday=new Date(today);
+  monday.setDate(monday.getDate()-(monday.getDay()+6)%7);
+  const completed=completedTrainingToday();
+  holder.append(el('strong','Diese Woche · Mo–So','week-heading'));
+  for(let i=0;i<7;i++){
+    const d=new Date(monday);d.setDate(monday.getDate()+i);
+    const key=dateKey(d),past=key<currentKey,rest=st.restDates.includes(key),isToday=key===currentKey;
+    const doneToday=isToday&&!!completed;
+    const card=el('div',undefined,'week-day'+(rest&&!doneToday?' rest':'')+(past?' past':'')+(isToday?' today':''));
+    card.append(el('strong',days[d.getDay()]+' '+d.getDate()+'.'+(d.getMonth()+1)+'.'+(isToday?' · Heute':'')));
+    if(doneToday)card.append(el('span','✓ '+completed.title+' · abgeschlossen'));
+    else if(rest)card.append(el('span','Ruhetag'));
+    else if(past)card.append(el('span',st.lastCompletedDate===key?(PLAN.find(x=>x.id===st.lastCompletedDayId)?.title||'Training'):'Vergangen'));
+    else if(isToday)card.append(el('span','Offen · nächste: '+(PLAN.find(x=>x.id===st.nextDayId)?.title||'Training')));
+    else card.append(el('span','Offen · Training oder Ruhetag'));
+    if(!past&&!doneToday){
+      card.setAttribute('role','button');card.setAttribute('tabindex','0');
+      card.setAttribute('aria-label',days[d.getDay()]+' '+key+': '+(rest?'Ruhetag aufheben':'als Ruhetag markieren'));
+      const toggle=()=>{
+        st.restDates=rest?st.restDates.filter(x=>x!==key):[...st.restDates,key];
+        if(!persist())return;
+        renderSchedule();notify(rest?'Ruhetag aufgehoben.':'Ruhetag eingetragen. Trainingsfolge bleibt unverändert.');
+      };
+      card.onclick=toggle;
+      card.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle()}};
+    }
+    holder.append(card);
+  }
+}
+
+function renderSchedule(){
+  const st=schedule(),rest=isRestToday(),next=PLAN.find(d=>d.id===st.nextDayId)||PLAN[0],notice=qs('#todayNotice');
+  const done=completedTrainingToday();
+  notice.classList.toggle('rest',rest&&!done);
+  notice.textContent=done?'Heute abgeschlossen: '+done.title+'. Nächste Einheit (Datum offen): '+next.title+'.':rest?'Heute ist Ruhetag. Keine Einheit wird übersprungen. Nächste Einheit: '+next.title+'.':'Nächste Einheit: '+next.title+'. Du kannst heute trainieren oder einen Ruhetag wählen.';
+  qs('#toggleRest').textContent=rest?'Ruhetag aufheben':'Heute als Ruhetag markieren';
+  qs('#toggleRest').disabled=!!done;
+  qs('#useSelectedNext').disabled=st.nextDayId===db.planSelected;
+  renderWeekPreview();
+}
+qs('#toggleRest').onclick=()=>{
+  const st=schedule(),date=todayKey();
+  if(completedTrainingToday())return notify('Heute wurde bereits ein Training abgeschlossen.');
+  if(isRestToday())st.restDates=st.restDates.filter(d=>d!==date);
+  else st.restDates.push(date);
+  persist();renderSchedule();notify(isRestToday()?'Ruhetag gespeichert. Nächste Einheit bleibt erhalten.':'Ruhetag aufgehoben.');
+};
+qs('#useSelectedNext').onclick=()=>{
+  if(!confirm('Die Trainingsfolge ab '+currentDay().title+' fortsetzen? Bereits gespeicherte Einheiten bleiben erhalten.'))return;
+  schedule().nextDayId=db.planSelected;persist();renderSchedule();notify('Nächste Einheit aktualisiert.');
+};
+function advanceScheduleIfCompleted(day){
+  const st=schedule();
+  const names=dayNames(day),done=savedToday(day);
+  if(!names.length||!names.every(n=>done.has(n)))return;
+  const index=PLAN.findIndex(d=>d.id===day.id);
+  st.nextDayId=PLAN[(index+1)%PLAN.length].id;
+  st.lastCompletedDate=todayKey();st.lastCompletedDayId=day.id;
+  persist();
+}
+function clockKey(dayId=db.planSelected){return db.active+'::'+dayId+'::'+todayKey()}
+function trainingClock(){return db.trainingClocks[clockKey()]}
+function beginTrainingClock(){if(!trainingClock()){db.trainingClocks[clockKey()]={startedAt:Date.now()};persist()}renderTrainingClock()}
+function formatTrainingDuration(ms){const sec=Math.max(0,Math.floor(ms/1000));return [Math.floor(sec/3600),Math.floor(sec%3600/60),sec%60].map(x=>String(x).padStart(2,'0')).join(':')}
+function renderTrainingClock(){const c=trainingClock(),node=qs('#trainingClock');if(!node)return;node.textContent='Trainingszeit: '+(c?formatTrainingDuration((c.finishedAt||Date.now())-c.startedAt):'00:00:00')+(c?.finishedAt?' · Abgeschlossen':c?' · Läuft':' · Startet mit dem ersten Satz')}
+function finishTrainingClock(){const c=trainingClock();if(!c)return 0;if(!c.finishedAt)c.finishedAt=Date.now();persist();renderTrainingClock();return c.finishedAt-c.startedAt}
+function showCompletedTraining(day=currentDay()){
+  const names=dayNames(day),count=dayCompletion(day),c=trainingClock();
+  const anchored=completedTrainingToday()?.id===day.id;
+  if(!anchored&&(!names.length||count!==names.length))return false;
+ timerPause();qs('#setEntry').hidden=true;
+ qs('#endSummary').hidden=false;
+ const next=PLAN.find(x=>x.id===schedule().nextDayId)?.title||'Noch offen';
+   qs('#endSummary').replaceChildren(el('strong','✓ Training abgeschlossen!'),el('p',anchored?'Abschluss gespeichert. Spätere Änderungen am Übungsplan gelten ab dem nächsten Durchlauf.':count+' von '+names.length+' Übungen gespeichert.'),el('p','Trainingszeit: '+(c?formatTrainingDuration((c.finishedAt||Date.now())-c.startedAt):'Nicht erfasst')),el('p','Nächste Einheit: '+next));
+ return true;
+}
+function currentDay(){return PLAN.find(d=>d.id===db.planSelected)||PLAN[0]}
+function dayNames(day=currentDay()){const edited=db.planOverrides[db.active+'::'+day.id];return Array.isArray(edited)?edited:[...day.items.map(a=>a[0])]}
+function ensurePlanExercises(){for(const day of PLAN)for(const [name] of day.items)if(!db.exercises.includes(name))db.exercises.push(name)}
+function planDefaults(){return META.get(currentDay().id+'::'+currentExercise())||{min:8,max:12,rest:120,increment:2.5}}
+function selectDay(dayId){if(!PLAN.some(d=>d.id===dayId))return;qs('#endSummary').hidden=true;qs('#setEntry').hidden=false;saveDraft();db.planSelected=dayId;persist();renderPlan();const first=dayNames()[0];if(first){qs('#exercise').value=first;loadExercise()}else{renderPlan()}showCompletedTraining(); }
+function selectPlanExercise(name){if(!db.exercises.includes(name))return;if(completedTrainingToday()?.id===db.planSelected){notify('Training abgeschlossen. Die gespeicherten Sätze bleiben unverändert. Den Plan für das nächste Mal kannst du unter 6 bearbeiten.');return}qs('#endSummary').hidden=true;qs('#setEntry').hidden=false;saveDraft();qs('#exercise').value=name;loadExercise();renderPlan();qs('#setEntry').scrollIntoView({behavior:'smooth',block:'start'})}
+function updateDayNames(items){db.planOverrides[db.active+'::'+currentDay().id]=items;persist();renderPlan()}
+function savedToday(day){const date=new Date().toLocaleDateString('sv-SE');return new Set(db.sessions.filter(s=>s.profile===db.active&&s.dayId===day.id&&new Date(s.time).toLocaleDateString('sv-SE')===date).map(s=>s.exercise))}
+function draftKey(){return db.active+'::'+db.planSelected+'::'+currentExercise()}
+function saveDraft(){if(!currentExercise()||!qs('#sets').children.length)return;db.drafts[draftKey()]={sets:readRows('sets'),warmups:readRows('warmups'),done:[...qs('#sets').children].map(r=>r.classList.contains('is-done')),warmupDone:[...qs('#warmups').children].map(r=>r.classList.contains('is-done'))};persist()}
+function restoreDraft(){const draft=db.drafts[draftKey()];if(!draft||!Array.isArray(draft.sets)||!draft.sets.length)return;qs('#sets').replaceChildren();qs('#warmups').replaceChildren();for(const [i,w] of (draft.warmups||[]).entries())addRow('warmups',w.kg,w.reps,!!draft.warmupDone?.[i]);draft.sets.forEach((v,i)=>addRow('sets',v.kg,v.reps,!!draft.done?.[i]));calculate()}
+function updateFinishButton(){const rows=[...qs('#sets').children];qs('#save').disabled=!rows.length||!rows.every(r=>r.classList.contains('is-done'))}
+function completeSet(row,target='sets'){
+ const inputs=[...row.querySelectorAll('input')];
+ const [kg,reps]=inputs.map(input=>input.value.trim()===''?NaN:Number(input.value));
+ if(!validSet({kg,reps})){notify('Bitte zuerst Gewicht und Wiederholungen eingeben.');return}
+ const complete=!row.classList.contains('is-done');row.classList.toggle('is-done',complete);
+ row.querySelector('.set-done').textContent=complete?'✓':'○';row.querySelector('.set-done').setAttribute('aria-pressed',String(complete));
+ if(complete){beginTrainingClock();const rows=[...qs('#'+target).children];const allDone=rows.every(r=>r.classList.contains('is-done'));
+  if(target==='sets'&&allDone){timerPause();notify('Alle Arbeitssätze fertig – Übung abschließen.')}
+  else if(target==='warmups'&&allDone){
+    // Nach dem letzten abgeschlossenen Aufwärmsatz gilt die Pause vor dem ersten Arbeitssatz.
+    startRestTimer(Number(qs('#restSeconds').value));
+    notify('Aufwärmen abgeschlossen – Arbeitssatzpause gestartet.');
+  }else{
+    startRestTimer(target==='warmups'?Number(qs('#warmupRestSeconds').value):Number(qs('#restSeconds').value));
+    notify('Satz erledigt – Pause gestartet.');
+  }
+ }
+ calculate();saveDraft();updateFinishButton();
+}
+function dayCompletion(day){const names=dayNames(day),saved=savedToday(day);return names.length?names.filter(n=>saved.has(n)).length:0}
+function renderPlan(){renderSchedule();const days=qs('#days');days.replaceChildren();for(const day of PLAN){const btn=el('button',undefined,'day-btn'+(day.id===db.planSelected?' active':''));btn.type='button';btn.append(el('span','Einheit '+(PLAN.indexOf(day)+1)+' · '+day.title));const count=dayCompletion(day),isCompleted=completedTrainingToday()?.id===day.id;btn.append(el('small',isCompleted?'✓ Heute abgeschlossen':count+' / '+dayNames(day).length+' Übungen heute gespeichert'));btn.onclick=()=>selectDay(day.id);days.append(btn)}const day=currentDay(),names=dayNames();const saved=savedToday(day);const completed=names.filter(n=>saved.has(n)).length,completedLocked=completedTrainingToday()?.id===day.id;qs('#dayProgress').innerHTML='';const progressText=el('p',completedLocked?'✓ Training heute abgeschlossen · Planänderungen gelten ab dem nächsten Durchlauf':completed+' von '+names.length+' Übungen heute erledigt','training-status');const track=el('div',undefined,'progress-track'),fill=el('div',undefined,'progress-fill');fill.style.width=(completedLocked?100:names.length?completed/names.length*100:0)+'%';track.append(fill);qs('#dayProgress').append(progressText,track);qs('#dayHeading').textContent=day.title;const holder=qs('#dayExercises');holder.replaceChildren();for(let i=0;i<names.length;i++){const name=names[i],row=el('div',undefined,'planrow'),pick=el('button',undefined,'exercise-pick'+(name===currentExercise()?' selected':'')+(saved.has(name)?' done':''));pick.type='button';pick.append(el('span',(saved.has(name)?'✓ ':'')+(i+1)+'. '+name));const md=META.get(day.id+'::'+name),cfg=db.settings[db.active+'::'+name];pick.append(el('small',(cfg?.min??md?.min??8)+'–'+(cfg?.max??md?.max??12)+' Wdh. · '+(cfg?.workSets??2)+' Arbeitssätze · '+(md?.rest??120)+' Sek. Pause'));pick.onclick=()=>selectPlanExercise(name);row.append(pick);for(const [symbol,delta] of [['↑',-1],['↓',1]]){const b=el('button',symbol,'mini');b.type='button';b.title=delta<0?'Nach oben':'Nach unten';b.disabled=i+delta<0||i+delta>=names.length;b.onclick=()=>{const next=[...names];[next[i],next[i+delta]]=[next[i+delta],next[i]];updateDayNames(next)};row.append(b)}const remove=el('button','×','mini');remove.type='button';remove.title='Aus diesem Tag entfernen';remove.onclick=()=>{if(!confirm(name+' aus dem Plan für kommende Trainings entfernen? Abgeschlossene Einheiten bleiben erhalten.'))return;updateDayNames(names.filter((_,j)=>j!==i))};row.append(remove);holder.append(row)}const select=qs('#planAddExercise'),oldPick=qs('#planReplaceOld'),newPick=qs('#planReplaceNew');
+ const prevAdd=select.value,prevOld=oldPick.value,prevNew=newPick.value;
+ const available=db.exercises.filter(x=>!names.includes(x));
+ select.replaceChildren();available.forEach(x=>select.add(new Option(x,x)));
+ if(available.includes(prevAdd))select.value=prevAdd;
+ qs('#planAdd').disabled=!select.options.length;
+ oldPick.replaceChildren();names.forEach(x=>oldPick.add(new Option(x,x)));
+ if(names.includes(prevOld))oldPick.value=prevOld;
+ newPick.replaceChildren();available.forEach(x=>newPick.add(new Option(x,x)));
+ if(available.includes(prevNew))newPick.value=prevNew;
+  qs('#planReplace').disabled=!oldPick.options.length||!newPick.options.length;
+  qs('#planManageDay').textContent='Ausgewählter Trainingstag: '+day.title;
+ qs('#planEditNotice').textContent=completedTrainingToday()?.id===day.id?'✓ Dieser Trainingstag ist heute bereits abgeschlossen. Änderungen gelten nur für das nächste Mal; heutige Sätze bleiben erhalten.':'Planänderungen beeinflussen keine bereits gespeicherten Sätze.';
+}
+qs('#planAdd').onclick=()=>{const name=qs('#planAddExercise').value;if(name&&!dayNames().includes(name)){updateDayNames([...dayNames(),name]);notify(name+' zum Trainingsplan hinzugefügt. Gespeicherte Einheiten bleiben unverändert.')}};
+qs('#planReplace').onclick=()=>{
+ const oldName=qs('#planReplaceOld').value,newName=qs('#planReplaceNew').value,names=dayNames();
+ const idx=names.indexOf(oldName);
+ if(idx<0||!newName||names.includes(newName))return notify('Bitte eine andere Übung auswählen.');
+   if(!confirm(oldName+' in '+currentDay().title+' dauerhaft durch '+newName+' ersetzen? Der Wechsel gilt künftig; deine gespeicherten Ergebnisse bleiben unverändert.'))return;
+ saveDraft();const changed=[...names];changed[idx]=newName;
+ // Bereits heute absolvierte Einträge der ersetzten Übung unverändert erhalten.
+ db.planOverrides[db.active+'::'+currentDay().id]=changed;
+ if(!db.exercises.includes(newName))db.exercises.push(newName);
+ if(qs('#exercise').value===oldName)qs('#exercise').value=newName;
+ persist();loadExercise();renderPlan();if(completedTrainingToday()?.id===db.planSelected)showCompletedTraining();notify('Für kommende Trainings ersetzt: '+newName);
+};
+function renderExercises(){const x=qs('#exercise'),prev=x.value;x.replaceChildren();db.exercises.forEach(a=>x.add(new Option(a,a)));x.value=db.exercises.includes(prev)?prev:db.exercises[0];loadExercise()}
+function loadExercise(){renderTrainingClock();qs('#selectedExerciseTitle').textContent=currentExercise()||'Keine Übung ausgewählt';const s=db.settings[settingsKey()]||planDefaults();qs('#minReps').value=s.min;qs('#maxReps').value=s.max;qs('#increment').value=s.increment;renderHistory();prefill();restoreDraft();calculate();renderPlan();updateFinishButton();if(dayNames().includes(currentExercise())){const md=planDefaults();qs('#restSeconds').value=String(md.rest);timerReset()}}
+function latestComparableSession(){
+  return db.sessions.filter(s=>s.profile===db.active && s.exercise===currentExercise()
+    && (!s.dayId || s.dayId===currentDay().id) && Array.isArray(s.sets)
+    && s.sets.length && s.sets.every(validSet))
+    .sort((a,b)=>Number(Boolean(b.dayId))-Number(Boolean(a.dayId)) || b.time-a.time)[0];
+}
+function prefill(){
+  const latest=latestComparableSession(), target=progressionSettings();
+  const count=target.count, reps=target.min || 8;
+  const rec=latest && latest.sets.length===count && validProgression(target)
+    ? recommend({...target,sets:latest.sets}) : null;
+  qs('#sets').replaceChildren();
+  qs('#warmups').replaceChildren();
+  // Aufwärmsätze der letzten gespeicherten Einheit derselben Übung und desselben Profils übernehmen.
+  // Alte Trainingsdatensätze ohne warmups-Feld bleiben kompatibel.
+  if(Array.isArray(latest?.warmups)){
+    for(const warmup of latest.warmups){
+      if(Number.isFinite(Number(warmup.kg))&&Number.isInteger(Number(warmup.reps))){
+        addRow('warmups',Number(warmup.kg),Number(warmup.reps));
+      }
+    }
+  }
+  for(let i=0;i<count;i++){
+    const last=latest?.sets[Math.min(i,latest.sets.length-1)];
+    addRow('sets',rec?.weight ?? last?.kg ?? (['Dead Bug (je Seite)','Bird Dog (je Seite)'].includes(currentExercise())?0:''),reps);
+  }
+  calculate();
+}
+function addRow(target,kg=40,reps=8,done=false){
+ const box=qs('#'+target),wrap=el('div',undefined,'setrow '+(target==='sets'?'work-row':'warm-row'));
+ wrap.append(el('b',String(box.children.length+1)));
+ for(const [name,val,min,max,step] of [['kg',kg,0,1000,.25],['reps',reps,0,60,1]]){
+  const input=el('input');input.type='number';input.dataset.kind=name;input.min=min;input.max=max;input.step=step;input.value=Number.isFinite(val)?val:'';
+  input.setAttribute('aria-label',name+' '+(target==='sets'?'Arbeitssatz':'Aufwärmsatz')+' '+(box.children.length+1));
+  input.addEventListener('input',()=>{if(wrap.classList.contains('is-done')){wrap.classList.remove('is-done');wrap.querySelector('.set-done').textContent='○';wrap.querySelector('.set-done').setAttribute('aria-pressed','false')}calculate();saveDraft();updateFinishButton()});wrap.append(input)
+ }
+ const check=el('button',done?'✓':'○','set-done');check.type='button';check.title='Satz als erledigt markieren';check.setAttribute('aria-label',(target==='sets'?'Arbeits':'Aufwärm')+'satz abschließen');check.setAttribute('aria-pressed',String(done));check.onclick=()=>completeSet(wrap,target);wrap.classList.toggle('is-done',done);wrap.append(check);
+ const remove=el('button','×');remove.title='Satz entfernen';remove.type='button';remove.onclick=()=>{if(target==='sets'&&box.children.length===1){notify('Mindestens ein Arbeitssatz erforderlich');return}wrap.remove();[...box.children].forEach((r,i)=>r.firstChild.textContent=i+1);calculate();saveDraft();updateFinishButton()};wrap.append(remove);box.append(wrap);calculate();updateFinishButton();
+}
+function readRows(target){return [...qs('#'+target).children].map(row=>{const a=[...row.querySelectorAll('input')].map(x=>x.value.trim()===''?NaN:Number(x.value));return {kg:a[0],reps:a[1]}})}
+function progressionSettings(){
+  return {min:Number(qs('#minReps').value),max:Number(qs('#maxReps').value),
+    inc:Number(qs('#increment').value),
+    count:Math.min(8,Math.max(1,Number(db.settings[settingsKey()]?.workSets)||2))};
+}
+function validProgression({min,max,inc}){
+  return Number.isInteger(min)&&min>=1&&max>=min&&Number.isInteger(max)&&max<=50
+    && Number.isFinite(inc)&&inc>=.25&&inc<=25;
+}
+function validSet({kg,reps}){
+  return Number.isFinite(kg)&&kg>=0&&kg<=1000&&Number.isInteger(reps)&&reps>=0&&reps<=60;
+}
+function validated(silent=false){
+  const settings=progressionSettings(),sets=readRows('sets'),warmups=readRows('warmups');
+  const good=validProgression(settings)&&sets.length>0&&sets.every(validSet)&&warmups.every(validSet);
+  if(!good&&!silent)notify('Bitte gültige Satzwerte und Wiederholungsziele eingeben.');
+  const {min,max,inc}=settings;
+  return good?{min,max,inc,sets,warmups}:null;
+}
+function rounded(v){return Math.round(v*100)/100}
+function recommend({sets,min,max,inc}){
+  const base=sets[0].kg;
+  if(!sets.every(s=>s.kg===base)){
+    return {weight:null,tag:'Satzgewichte beibehalten',reason:'Bei unterschiedlichen Satzgewichten übernimmt die App die letzte Last für jeden Satz einzeln.'};
+  }
+  if(base===0){
+    return {weight:0,tag:'Mit Körpergewicht trainieren',reason:'Steigere zuerst die sauberen Wiederholungen. Wenn alle Sätze am oberen Ziel liegen, kannst du eine schwierigere Variante wählen.'};
+  }
+  if(sets.every(s=>s.reps>=max) && rounded(base+inc)<=1000){
+    return {weight:rounded(base+inc),tag:'Gewicht steigern',reason:'Alle Arbeitssätze erreichen das obere Ziel. Versuche die nächste Gewichtsstufe, wenn die Technik sauber blieb.'};
+  }
+  if(sets.every(s=>s.reps<min) && rounded(base-inc)>0){
+    return {weight:rounded(base-inc),tag:'Gewicht senken',reason:'Alle Arbeitssätze lagen unter dem unteren Ziel. Versuche eine Gewichtsstufe weniger.'};
+  }
+  return {weight:base,tag:'Gewicht halten',reason:sets.some(s=>s.reps<min)
+    ?'Mindestens ein Arbeitssatz lag unter dem unteren Ziel. Wiederhole die Last bei sauberer Technik.'
+    :'Steigere zuerst die Wiederholungen bis zum oberen Ziel.'};
+}
+function calculate(){
+  const out=qs('#recommendation'),settings=progressionSettings();
+  const rows=[...qs('#sets').children],sets=readRows('sets');
+  if(!validProgression(settings)){
+    out.replaceChildren(el('span','Prüfe Wiederholungsbereich und Gewichtssteigerung.'));return;
+  }
+  if(!rows.length || !rows.every(r=>r.classList.contains('is-done')) || !sets.every(validSet)){
+    out.replaceChildren(el('span','Die Empfehlung erscheint, sobald alle Arbeitssätze mit ✓ markiert sind.'));return;
+  }
+  const r=recommend({...settings,sets});
+  out.replaceChildren(el('span',r.tag,'pill '+(r.tag==='Gewicht steigern'?'ok':'')));
+  if(r.weight!==null)out.append(el('strong',r.weight===0?'Für die nächste Einheit: Körpergewicht':r.weight.toLocaleString('de-DE')+' kg für die nächste Einheit'));
+  out.append(el('p',r.reason));
+}
+
+// Tag und Übung anhand der tatsächlich gespeicherten Arbeitssätze auswerten.
+// Ein Training ist hier ein Kalendertag pro Profil und Plan-ID. Bei mehrfacher
+// Speicherung derselben Übung am gleichen Tag zählt nur der jüngste Datensatz.
+const historyNumber=n=>n.toLocaleString('de-DE',{maximumFractionDigits:2});
+const historyDate=t=>new Date(t).toLocaleDateString('de-DE',{day:'2-digit',month:'2-digit',year:'2-digit'});
+function workVolume(s){return (Array.isArray(s?.sets)?s.sets:[]).reduce((sum,set)=>{
+  const kg=Number(set.kg),reps=Number(set.reps);
+  return sum+(Number.isFinite(kg)&&kg>0&&Number.isFinite(reps)&&reps>=0?kg*reps:0);
+},0)}
+function workTop(s){return Math.max(0,...(Array.isArray(s?.sets)?s.sets:[]).map(set=>Number(set.kg)||0))}
+function historyUnits(dayId){
+  const groups=new Map();
+  for(const s of db.sessions){
+    if(s.profile!==db.active||s.dayId!==dayId||!Number.isFinite(Number(s.time)))continue;
+    const day=dateKey(new Date(Number(s.time)));
+    if(!groups.has(day))groups.set(day,{day,time:Number(s.time),byExercise:new Map()});
+    const g=groups.get(day),prev=g.byExercise.get(s.exercise);
+    if(!prev||Number(s.time)>=Number(prev.time))g.byExercise.set(s.exercise,s);
+    g.time=Math.max(g.time,Number(s.time));
+  }
+  return [...groups.values()].map(g=>({...g,volume:[...g.byExercise.values()].reduce((n,s)=>n+workVolume(s),0)})).sort((a,b)=>b.time-a.time);
+}
+function updateHistoryVariants(){
+  const area=qs('#historyArea').value,variant=qs('#historyVariant'),prev=variant.value;
+  const days=PLAN.filter(d=>d.id.startsWith(area+'-'));
+  variant.replaceChildren();
+  for(const d of days)variant.add(new Option(d.title,d.id));
+  variant.value=days.some(d=>d.id===prev)?prev:(days.some(d=>d.id===db.planSelected)?db.planSelected:days[0]?.id||'');
+}
+function renderHistory(){
+  const h=qs('#history');if(!h)return;h.replaceChildren();
+  const dayId=qs('#historyVariant').value,day=PLAN.find(d=>d.id===dayId);
+  if(!day){h.append(el('p','Bitte einen Trainingstag auswählen.','small'));return}
+  const units=historyUnits(dayId),latest=units[0],previous=units[1];
+  if(!latest){h.append(el('p','Für '+day.title+' sind noch keine Trainingseinheiten gespeichert.','small'));return}
+  const stats=el('div',undefined,'day-history-comparison');
+  const total=el('div',undefined,'day-history-card');total.append(el('small','Letzte Einheit · Gesamtvolumen'),el('strong',historyNumber(latest.volume)+' kg'));
+  const diff=el('div',undefined,'day-history-card');diff.append(el('small','Gegenüber der vorherigen Einheit'));
+  if(previous){
+    const delta=latest.volume-previous.volume,pct=previous.volume>0?delta/previous.volume*100:null;
+    diff.append(el('strong',(delta>0?'+':'')+historyNumber(delta)+' kg'));
+    diff.append(el('div',pct===null?'Prozentvergleich nicht möglich':(pct>0?'+':'')+historyNumber(pct)+' %','small'));
+  }else diff.append(el('strong','Noch kein Vergleich'));
+  stats.append(total,diff);h.append(stats);
+  h.append(el('p','Gesamtvolumen je Training · letzte '+Math.min(units.length,10)+' Einheiten','analysis-caption'));
+  const shown=units.slice(0,10).reverse(),maxVolume=Math.max(1,...shown.map(u=>u.volume));
+  const scroll=el('div',undefined,'analysis-scroll'),chart=el('div',undefined,'analysis-chart');
+  chart.style.minWidth=Math.max(0,shown.length*55)+'px';
+  chart.setAttribute('role','img');chart.setAttribute('aria-label','Gesamtvolumen der gespeicherten Trainingseinheiten von links nach rechts');
+  for(const u of shown){
+    const col=el('div',undefined,'analysis-column'),val=el('span',historyNumber(u.volume)+' kg','analysis-value');
+    const area=el('div',undefined,'analysis-bar-area'),bar=el('div',undefined,'analysis-bar');
+    bar.style.height=(u.volume/maxVolume*100)+'%';bar.title=historyDate(u.time)+': '+historyNumber(u.volume)+' kg';
+    area.append(bar);col.append(val,area,el('span',historyDate(u.time).slice(0,5),'analysis-date'));chart.append(col);
+  }
+  scroll.append(chart);h.append(scroll);
+  h.append(el('p','Vergleich der Übungen · '+historyDate(latest.time)+(previous?' gegenüber '+historyDate(previous.time):''),'analysis-caption'));
+  const legend=el('div',undefined,'day-history-legend');
+  const lgOld=el('span');lgOld.append(el('i'));lgOld.querySelector('i').style.background='#94a3b8';lgOld.append(document.createTextNode('Vorher'));
+  const lgNew=el('span');lgNew.append(el('i'));lgNew.querySelector('i').style.background='#34d399';lgNew.append(document.createTextNode('Aktuell'));
+  legend.append(lgOld,lgNew);h.append(legend);
+  // Nur Übungen der ausgewählten Einheit. Auch entfernte, bereits gespeicherte
+  // Übungen bleiben in der Vergangenheit erhalten und werden hier angezeigt.
+  const names=[...new Set([...dayNames(day),...latest.byExercise.keys(),...(previous?.byExercise.keys()||[])])];
+  for(const name of names){
+    const now=latest.byExercise.get(name),old=previous?.byExercise.get(name);
+    if(!now&&!old)continue;
+    const currVol=now?workVolume(now):0,oldVol=old?workVolume(old):0,max=Math.max(currVol,oldVol,1);
+    const wrap=el('div',undefined,'day-history-exercise'),head=el('div',undefined,'day-history-exercise-head');
+    const comparison=now&&old?(currVol-oldVol>0?'+':'')+historyNumber(currVol-oldVol)+' kg':now?'Neu':'Nicht erfasst';
+    head.append(el('strong',name),el('span',comparison));wrap.append(head);
+    for(const [cls,val,exists] of [['previous',oldVol,!!old],['latest',currVol,!!now]]){
+      const line=el('div',undefined,'day-history-track '+cls),fill=el('span');
+      fill.style.width=exists?(val/max*100)+'%':'0%';line.append(fill);wrap.append(line);
+    }
+    wrap.append(el('div','Vorher: '+(old?historyNumber(oldVol)+' kg':'–')+' · Aktuell: '+(now?historyNumber(currVol)+' kg':'–')+' Volumen','small'));
+    if(now||old)wrap.append(el('div','Höchstes Satzgewicht: '+(old?historyNumber(workTop(old))+' kg':'–')+' → '+(now?historyNumber(workTop(now))+' kg':'–'),'small'));
+    h.append(wrap);
+  }
+  h.append(el('p','Trainingsvolumen = Gewicht × Wiederholungen aller Arbeitssätze. Pro Übung wird bei mehrfacher Speicherung am selben Tag der letzte Eintrag verwendet. Vergleiche sind besonders aussagekräftig bei ähnlicher Übungsauswahl und Satzzahl.','analysis-caption'));
+}
+qs('#historyArea').onchange=()=>{updateHistoryVariants();renderHistory()};
+qs('#historyVariant').onchange=renderHistory;
+qs('#addProfile').onclick=()=>{const name=qs('#newProfile').value.trim();if(!name)return notify('Bitte einen Profilnamen eingeben');if(db.profiles.length>=20)return notify('Maximal 20 Testprofile');const p={id:id(),name};db.profiles.push(p);db.active=p.id;persist();qs('#newProfile').value='';renderProfiles();loadExercise();notify('Profil angelegt')};
+qs('#profile').onchange=()=>{db.active=qs('#profile').value;persist();loadExercise()};
+function exerciseFingerprint(name){return name.normalize('NFKC').toLocaleLowerCase('de-DE').replace(/kurzhanteln?\b/g,'kurzhantel').replace(/[\s\-]+/g,' ').trim()}
+qs('#addExercise').onclick=()=>{const name=qs('#newExercise').value.trim();if(!name)return notify('Bitte eine Übung eingeben');if(db.exercises.some(e=>exerciseFingerprint(e)===exerciseFingerprint(name)))return notify('Diese Übung existiert bereits (ggf. Singular/Plural). Bitte vorhandene Übung verwenden.');db.exercises.push(name);persist();qs('#newExercise').value='';renderExercises();qs('#exercise').value=name;loadExercise()};
+qs('#exercise').onchange=()=>{if(completedTrainingToday()?.id===db.planSelected){qs('#setEntry').hidden=true;qs('#endSummary').hidden=false;notify('Training bereits abgeschlossen. Neue Sätze sind für diese Einheit gesperrt.');return}qs('#endSummary').hidden=true;loadExercise()};['minReps','maxReps','increment'].forEach(key=>qs('#'+key).addEventListener('change',()=>{if(validProgression(progressionSettings()))saveSettings();calculate()}));
+qs('#addSet').onclick=()=>{const last=readRows('sets').at(-1);addRow('sets',Number.isFinite(last?.kg)?last.kg:'',last?.reps??8);saveDraft()};
+qs('#addWarmup').onclick=()=>{const last=readRows('warmups').at(-1),weight=readRows('sets')[0]?.kg;addRow('warmups',Number.isFinite(last?.kg)?last.kg:Number.isFinite(weight)?rounded(weight*.5):'',last?.reps??10);saveDraft()};
+qs('#save').onclick=()=>{
+ if(completedTrainingToday()?.id===db.planSelected){notify('Dieser Trainingstag ist abgeschlossen. Bereits gespeicherte Sätze können nicht erneut abgeschlossen werden.');showCompletedTraining();return;}
+ const rows=[...qs('#sets').children];if(!rows.length||!rows.every(r=>r.classList.contains('is-done')))return notify('Bitte alle Arbeitssätze mit ✓ abschließen.');
+ const v=validated();if(!v)return;
+ const exercise=currentExercise(),names=dayNames(),index=names.indexOf(exercise),rec=recommend(v);
+ if(index<0){
+  notify('Übung gehört nicht zum Trainingstag. Bitte zuerst unter 6 hinzufügen oder ersetzen.');
+  qs('#planManagement details').open=true;
+  qs('#planManagement').scrollIntoView({behavior:'smooth',block:'start'});
+  return;
+ }
+ db.sessions.push({id:id(),profile:db.active,dayId:index>=0?db.planSelected:null,exercise,time:Date.now(),...v,recommendation:rec});
+ saveSettings();delete db.drafts[draftKey()];if(!persist())return;
+ timerPause();renderHistory();renderPlan();
+ const missing=names.filter(n=>!savedToday(currentDay()).has(n));
+ if(index>=0&&missing.length===0){const duration=finishTrainingClock();
+   const todaySessions=db.sessions.filter(x=>x.profile===db.active&&x.dayId===db.planSelected&&new Date(x.time).toLocaleDateString('sv-SE')===todayKey());
+   for(const session of todaySessions)session.trainingDurationMs=duration;
+   persist();advanceScheduleIfCompleted(currentDay());renderPlan();showCompletedTraining();qs('#trainingPlan details').open=true;qs('#endSummary').scrollIntoView({behavior:'smooth',block:'center'});notify('Training abgeschlossen und gespeichert.');
+ }else{
+   const next=names.find((n,i)=>i>index&&missing.includes(n))||missing[0];
+   if(next){qs('#exercise').value=next;loadExercise();notify(exercise+' abgeschlossen. Nächste offene Übung geöffnet.');qs('#setEntry').scrollIntoView({behavior:'smooth',block:'start'})}
+   else notify('Übung gespeichert.');
+ }
+};
+qs('#export').onclick=()=>{const blob=new Blob([JSON.stringify({...db,edition:'training',exportedAt:new Date().toISOString()},null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=el('a');a.href=url;a.download='gym-progress-training-backup-'+new Date().toISOString().slice(0,10)+'.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)};
+qs('#import').onchange=async ev=>{const file=ev.target.files[0];if(!file)return;try{const incoming=JSON.parse(await file.text());if(incoming.edition!=='training')throw Error('wrong edition');if(!Array.isArray(incoming.profiles)||!incoming.profiles.length||!Array.isArray(incoming.exercises)||!incoming.exercises.length||!Array.isArray(incoming.sessions)||!incoming.settings||typeof incoming.settings!=='object')throw Error('bad backup');if(!confirm('Alle vorhandenen lokalen Trainingsdaten durch die Datei ersetzen?'))return;db={profiles:incoming.profiles,active:incoming.active,exercises:incoming.exercises,sessions:incoming.sessions,settings:incoming.settings,planOverrides:incoming.planOverrides||{},planSelected:incoming.planSelected||PLAN[0].id,drafts:incoming.drafts||{},flexSchedule:incoming.flexSchedule||{},trainingClocks:incoming.trainingClocks||{},migrations:incoming.migrations||{v15:true}};ensurePlanExercises();if(!db.profiles.some(p=>p.id===db.active))db.active=db.profiles[0].id;persist();renderProfiles();renderExercises();selectDay(db.planSelected);notify('Backup geladen')}catch(e){notify('Die Datei ist kein gültiges GYM-Progress-Training-Backup.')}finally{ev.target.value=''}};
+// Der Timer verwendet eine Zielzeit, damit er beim Tabwechsel nicht langsamer läuft.
+let timerRemaining=120,timerDeadline=null,timerInterval=null,audioCtx=null;
+function timerFormat(s){return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}
+function showTimer(){if(timerDeadline!==null){timerRemaining=Math.max(0,Math.ceil((timerDeadline-Date.now())/1000));if(timerRemaining===0){clearInterval(timerInterval);timerInterval=null;timerDeadline=null;notify('Satzpause beendet!');try{audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();const osc=audioCtx.createOscillator(),gain=audioCtx.createGain();osc.frequency.value=880;gain.gain.value=.08;osc.connect(gain);gain.connect(audioCtx.destination);osc.start();osc.stop(audioCtx.currentTime+.2)}catch(e){}}}qs('#timerDisplay').textContent=timerFormat(timerRemaining)}
+function timerPause(){if(timerDeadline!==null){timerRemaining=Math.max(0,Math.ceil((timerDeadline-Date.now())/1000));timerDeadline=null;clearInterval(timerInterval);timerInterval=null;showTimer()}}
+function timerReset(){timerPause();timerRemaining=Number(qs('#restSeconds').value);showTimer()}
+function startRestTimer(seconds){timerPause();timerRemaining=seconds;timerDeadline=Date.now()+timerRemaining*1000;showTimer();timerInterval=setInterval(showTimer,250)}
+qs('#restSeconds').onchange=()=>{if(timerDeadline===null)timerReset()};qs('#warmupRestSeconds').value=String(db.settings[db.active+'::warmupRest']||60);qs('#warmupRestSeconds').onchange=()=>{db.settings[db.active+'::warmupRest']=Number(qs('#warmupRestSeconds').value);persist()};qs('#timerStart').onclick=()=>{if(timerDeadline!==null)return;if(timerRemaining<=0)timerRemaining=Number(qs('#restSeconds').value);timerDeadline=Date.now()+timerRemaining*1000;showTimer();timerInterval=setInterval(showTimer,250)};qs('#timerPause').onclick=timerPause;qs('#timerReset').onclick=timerReset;document.addEventListener('visibilitychange',showTimer);
+// Version 2.7: abgeschlossenen Tag und nächste Einheit unabhängig vom Kalender führen.
+// Flexibler Ruhetag und fortlaufende Trainingsfolge statt festem Wochenrhythmus.
+function chooseDayOnOpen(){
+  const st=schedule();
+  const completed=completedTrainingToday();
+  if(completed)return completed.id;
+  return st.nextDayId;
+}
+ensurePlanExercises();reconcileTodayCompletion();renderProfiles();qs('#historyArea').value=db.planSelected.split('-')[0];updateHistoryVariants();renderExercises();qs('#sets').replaceChildren();qs('#warmups').replaceChildren();selectDay(chooseDayOnOpen());timerReset();renderTrainingClock();showCompletedTraining();setInterval(renderTrainingClock,1000);if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./service-worker.js').catch(()=>{});
+
+const giftKey=KEY+'-welcome';
+const giftDialog=qs('#giftDialog');
+function giftRead(){
+  try{return JSON.parse(localStorage.getItem(giftKey));}catch{return null;}
+}
+function giftWrite(value){
+  try{localStorage.setItem(giftKey,JSON.stringify(value));return true;}catch{return false;}
+}
+function showGift(showGreeting){
+  qs('#giftForm').hidden=showGreeting;
+  qs('#giftWelcome').hidden=!showGreeting;
+  giftDialog.setAttribute('aria-labelledby',showGreeting?'giftWelcomeHeading':'giftHeading');
+  if(!giftDialog.open)giftDialog.showModal();
+  qs(showGreeting?'#giftStart':'#giftName').focus();
+}
+function renderGift(gift){
+  qs('#giftWelcomeHeading').textContent='Alles Gute, '+gift.name+'!';
+  qs('#giftGreeting').textContent=gift.note;
+  showGift(true);
+}
+qs('#giftForm').onsubmit=event=>{
+  event.preventDefault();
+  const name=qs('#giftName').value.trim(),note=qs('#giftNote').value.trim();
+  if(!name||!note){qs('#giftError').textContent='Bitte Vornamen und Gruß eintragen.';return;}
+  const gift={name,note,seen:false};
+  if(!giftWrite(gift)){qs('#giftError').textContent='Der Gruß konnte auf diesem Gerät nicht gespeichert werden.';return;}
+  const active=db.profiles.find(p=>p.id===db.active);
+  if(active&&active.name==='Mein Profil'){active.name=name;persist();renderProfiles();}
+  renderGift(gift);
+};
+qs('#giftSkip').onclick=()=>{if(!giftRead())giftWrite({seen:true});giftDialog.close();};
+qs('#giftStart').onclick=()=>{
+  const gift=giftRead();
+  if(gift)giftWrite({...gift,seen:true});
+  giftDialog.close();
+  if(!db.sessions.some(s=>s.profile===db.active))selectDay(PLAN[0].id);
+  qs('#trainingPlan details').open=true;
+  qs('#trainingPlan').scrollIntoView({block:'start'});
+};
+qs('#giftSetup').onclick=()=>{
+  const gift=giftRead();
+  qs('#giftName').value=gift?.name||'';
+  qs('#giftNote').value=gift?.note||'';
+  qs('#giftError').textContent='';
+  showGift(false);
+};
+const gift=giftRead();
+if(!gift)showGift(false);
+else if(gift.name&&!gift.seen)renderGift(gift);
+</script></body></html>
