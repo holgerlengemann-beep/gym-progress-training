@@ -1,4 +1,4 @@
-const cacheName = 'gym-progress-training-1.0.0';
+const cacheName = 'gym-progress-training-1.1.0';
 const assets = ['./index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', event => {
